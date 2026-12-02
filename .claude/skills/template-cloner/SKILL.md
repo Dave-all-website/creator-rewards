@@ -22,13 +22,13 @@ description: >-
 用户提供本地参考视频或截图时，先运行抽帧分析脚本：
 
 ```bash
-python scripts/template_cloner.py extract-ref /path/to/reference.mp4 --out /tmp/ref_work --frames 6
+~/.local/share/uv/tools/autoclip-mcp/bin/python scripts/template_cloner.py extract-ref /path/to/reference.mp4 --out /tmp/ref_work --frames 6
 ```
 
 如果用户发的是多张截图：
 
 ```bash
-python scripts/template_cloner.py extract-ref /path/to/shot1.png /path/to/shot2.png --out /tmp/ref_work
+~/.local/share/uv/tools/autoclip-mcp/bin/python scripts/template_cloner.py extract-ref /path/to/shot1.png /path/to/shot2.png --out /tmp/ref_work
 ```
 
 用图像查看工具读取输出的 `contact_sheet.jpg`（或各张 `frame_*.jpg`）和 `reference_brief.json`。
@@ -58,7 +58,7 @@ python scripts/template_cloner.py extract-ref /path/to/shot1.png /path/to/shot2.
 先用模板工厂生成标准骨架目录（slug 仅允许小写字母、数字、下划线或连字符，2–32 字符）：
 
 ```bash
-python scripts/template_factory.py scaffold <slug> \
+~/.local/share/uv/tools/autoclip-mcp/bin/python scripts/template_factory.py scaffold <slug> \
   --name-zh "中文风格名" \
   --name-en "English Style Name" \
   --desc-zh "一句话中文适用场景" \
@@ -78,8 +78,8 @@ python scripts/template_factory.py scaffold <slug> \
 ### 第 4 步：自动化校验并热安装到本机 AutoClip
 
 ```bash
-python scripts/template_factory.py verify ./custom_templates/<slug>
-python scripts/template_cloner.py install-local ./custom_templates/<slug>
+~/.local/share/uv/tools/autoclip-mcp/bin/python scripts/template_factory.py verify ./custom_templates/<slug>
+~/.local/share/uv/tools/autoclip-mcp/bin/python scripts/template_cloner.py install-local ./custom_templates/<slug>
 ```
 
 安装完成后，模板已原子写入 `<AUTOCLIP_DATA_DIR>/templates/<slug>/`：
@@ -90,8 +90,8 @@ python scripts/template_cloner.py install-local ./custom_templates/<slug>
 要把新模板推送给所有 AutoClip 用户热更新：
 
 ```bash
-python scripts/template_factory.py pack ./custom_templates/<slug> --out ./dist-templates
-python scripts/template_factory.py build-catalog ./dist-templates \
+~/.local/share/uv/tools/autoclip-mcp/bin/python scripts/template_factory.py pack ./custom_templates/<slug> --out ./dist-templates
+~/.local/share/uv/tools/autoclip-mcp/bin/python scripts/template_factory.py build-catalog ./dist-templates \
   --base-url "https://github.com/zhouxiaoka/autoclip-templates/releases/download/<tag>" \
   --out ./dist-templates/catalog.json
 ```
